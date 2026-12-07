@@ -24,7 +24,7 @@ open import nat
 Idₚ : {Γ : Con} (A : Ty Γ) (a : Tm Γ A) (b : Tm Γ A) → Ty Γ
 Idₚ A a b .m-el γ = mkU (obseq-El (setoidApp A γ) (setoidApp A γ) (tmApp A a γ) (tmApp A b γ)) (cEmb _) (c₂Emb _) (c₃Emb _)
 Idₚ {Γ} A a b .m-rel γ₀ γ₁ γe =
-  mkLift₁
+  mkLift
     (mkΣ 
       (λ e → let
                a1b0 : obseq-El (setoidApp A γ₁) (setoidApp A γ₀) (tmApp A a γ₁) (tmApp A b γ₀)
@@ -85,7 +85,7 @@ ap[] σ A B f a b e = refl -- holds definitionally
 IdUₚ : {Γ : Con} (A B : Ty Γ) → Ty Γ
 IdUₚ A B .m-el γ = mkU (SetoidEq (setoidApp A γ) (setoidApp B γ)) (cEmb _) (c₂Emb _) (c₃Emb _)
 IdUₚ A B .m-rel γ₀ γ₁ γe =
-  mkLift₁
+  mkLift
     (mkΣ
       (λ e → let
                A0B1 : SetoidEq (setoidApp A γ₀) (setoidApp B γ₁)

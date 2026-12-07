@@ -22,9 +22,9 @@ module typeformers where
 
 -- embedding
 
-Embᵤ : (P : Set) (eP : Lift₁ (P ↔ P)) → SetoidPt U
+Embᵤ : (P : Set) (eP : Lift (P ↔ P)) → SetoidPt U
 Embᵤ P eP .p-el = mkU P (cEmb P) (c₂Emb P) (c₃Emb P)
-Embᵤ P eP .p-rel = eP -- mkLift₁ (equiv-refl P)
+Embᵤ P eP .p-rel = eP -- mkLift (equiv-refl P)
 Embᵤ P eP .p-refl = tt₁ -- refl
 
 -- dependent products
@@ -64,6 +64,11 @@ Embᵤ P eP .p-refl = tt₁ -- refl
 Πᵤ-app A P f a .p-el = Πᵤ-app-el A P f a
 Πᵤ-app A P f a .p-rel = Πᵤ-app-rel A A (A .p-rel) P P (P .m-rel) f f (f .p-rel) a a (a .p-rel)
 Πᵤ-app A P f a .p-refl = Πᵤ-app-refl A P f a
+
+-- nondependent functions
+
+Funᵤ : (A B : SetoidPt U) → SetoidPt U
+Funᵤ A B = Πᵤ A (cstMorphism (El A) U B)
 
 -- dependent sums
 

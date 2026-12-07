@@ -53,7 +53,7 @@ mutual
   cast-aux-el _ _ v₂ℕ a = a .p-el
   cast-aux-el _ _ (v₂ℚ A B vAB R S eRS) a =
     mkPt (cast-aux-el A B vAB (a .p-el)) (cast-aux-rel A A (A .p-rel) B B (B .p-rel) vAB vAB (a .p-el) (a .p-el) (a .p-el .p-rel)) (cast-aux-refl A B vAB (a .p-el))
-  cast-aux-el _ _ (v₂Emb P eP Q eQ ePQ) a = ePQ .lift₁ .fst (a .p-el)
+  cast-aux-el _ _ (v₂Emb P eP Q eQ ePQ) a = ePQ .lift .fst (a .p-el)
   cast-aux-el _ _ (v₂Π A B vBA P Q vPQ) f b =
     let
       a : SetoidPt (El A)
@@ -321,7 +321,7 @@ obseq-transU-aux _ _ _ (vℚ A vA R) (vℚ B vB S) (vℚ C vC T) eAB eCA =
           eab₀ = obseq-sym B A b₀ a₀ (obseq-trans C A (eCA .fst) B c₀ a₀ b₀ eca₀ (obseq-sym C B c₀ b₀ ecb₀))
           eab₁ = obseq-sym B A b₁ a₁ (obseq-trans C A (eCA .fst) B c₁ a₁ b₁ eca₁ (obseq-sym C B c₁ b₁ ecb₁))
         in equiv-trans (eCA .snd c₀ a₀ eca₀ c₁ a₁ eca₁) (eAB .snd a₀ b₀ eab₀ a₁ b₁ eab₁))
-obseq-transU-aux _ _ _ (vEmb P eP) (vEmb P₁ eP₁) (vEmb P₂ eP₂) eAB eCA = mkLift₁ (equiv-trans (eCA .lift₁) (eAB .lift₁))
+obseq-transU-aux _ _ _ (vEmb P eP) (vEmb P₁ eP₁) (vEmb P₂ eP₂) eAB eCA = mkLift (equiv-trans (eCA .lift) (eAB .lift))
 obseq-transU-aux _ _ _ (vΠ A vA P vP) (vΠ B vB Q vQ) (vΠ C vC R vR) e f =
   mkΣ (obseq-transU-aux A B C vA vB vC (e .fst) (f .fst))
       (λ c b ecb →

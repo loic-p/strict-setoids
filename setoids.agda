@@ -63,6 +63,11 @@ setoidApp f x .p-refl = m-refl f x
 setoidAppEq : {ℓ₁ ℓ₂ : Level} {X : Setoid ℓ₁} {Y : Setoid ℓ₂} (f : SetoidMorphism X Y) (x y : SetoidPt X) (e : SetoidEq x y) → SetoidEq (setoidApp f x) (setoidApp f y)
 setoidAppEq f x y e = m-rel f x y e
 
+cstMorphism : {ℓ₁ ℓ₂ : Level} (A : Setoid ℓ₁) (B : Setoid ℓ₂) (b : SetoidPt B) → SetoidMorphism A B
+cstMorphism A B b .m-el a = b .p-el
+cstMorphism A B b .m-rel a₀ a₁ e = b .p-rel
+cstMorphism A B b .m-refl a = b .p-refl
+
 {- Dependent setoids -}
 
 record DepSetoid {ℓ₁ : Level} (A : Setoid ℓ₁) (ℓ₂ : Level) : Set (ℓ₁ ⊔ lsuc ℓ₂) where
@@ -126,11 +131,11 @@ SetoidΣ A P .s-refl x e = & (x .fst .p-rel ≡ e .fst) (λ _ → d-refl P (x .f
 {- Classifier of propositions
    * option 1 : all equalities are reflexive
    * option 2 : only the identity is reflexive
-   I am not sure which one works best. -}
+   Option 1 seems to work best. -}
 
 SetoidΩ : (ℓ : Level) → Setoid (lsuc ℓ)
 SetoidΩ ℓ .s-el = Set ℓ
-SetoidΩ ℓ .s-rel x y = Lift₁ (x ↔ y)
+SetoidΩ ℓ .s-rel x y = Lift (x ↔ y)
 SetoidΩ ℓ .s-refl x e = ⊤ℓ
 
 {- Quotient of a setoid by a relation. We need some auxiliary definitions -}
@@ -169,7 +174,7 @@ SetoidQ A R .s-refl a = quoEq-refl A (λ a e → A .s-refl (a .p-el) e) (R .r-el
    * embeddings from Ω -}
    
 {- In order to avoid induction-recursion, we do this definition in several steps.
-   We will xneed a lot of auxiliary definitions -}
+   We will need a lot of auxiliary definitions -}
 
 data inU : Set → Set₁ where
   cΠ : (A : Setoid lzero) (Au : inU (A .s-el)) (P : DepSetoid A lzero) (Pu : (a : SetoidPt A) → inU (P .d-el a)) → inU ((a : SetoidPt A) → P .d-el a) 
@@ -192,7 +197,7 @@ U-eq (cΣ A Au P Pu) (cΣ B Bu Q Qu) = Σ (U-eq Au Bu) (λ _ → (a : SetoidPt A
 U-eq cℕ cℕ = Unit₁
 U-eq (cℚ A Au R) (cℚ B Bu S) = Σ (U-eq Au Bu) (λ _ → (a₀ : SetoidPt A) (b₀ : SetoidPt B) (e₀ : El-eq Au Bu (a₀ .p-el) (b₀ .p-el))
                                                      (a₁ : SetoidPt A) (b₁ : SetoidPt B) (e₁ : El-eq Au Bu (a₁ .p-el) (b₁ .p-el)) → R a₀ a₁ ↔ S b₀ b₁)
-U-eq (cEmb P) (cEmb Q) = Lift₁ (P ↔ Q)
+U-eq (cEmb P) (cEmb Q) = Lift (P ↔ Q)
 U-eq _ _ = Empty₁
 
 data inU₂ : (A : Set) (Au : inU A) → Set₁ where
@@ -224,7 +229,7 @@ U-refl (c₂Π A Au Ar Av P Pu Pr Pv) e = & (U-refl Av (e .fst)) (λ _ → (a : 
 U-refl (c₂Σ A Au Ar Av P Pu Pr Pv) e = & (U-refl Av (e .fst)) (λ _ → (a : SetoidPt (mkSetoid A (El-eq Au Au) Ar)) → U-refl (Pv a) (e .snd a a (a .p-rel)))
 U-refl c₂ℕ e = ⊤₁
 U-refl (c₂ℚ A Au Ar Av R) e = U-refl Av (e .fst)
-U-refl (c₂Emb P) e = ⊤₁ -- e ≡ mkLift₁ (equiv-refl P)
+U-refl (c₂Emb P) e = ⊤₁ -- e ≡ mkLift (equiv-refl P)
 
 data inU₃ : (A : Set) (Au : inU A) (Av : inU₂ A Au) → Set₁ where
   c₃Π : (A : Set) (Au : inU A) (Av : inU₂ A Au) (Aw : inU₃ A Au Av)

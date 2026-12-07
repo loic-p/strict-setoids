@@ -35,7 +35,7 @@ assoc σ τ θ = refl -- holds definitionally
 {- Terminal object -}
 
 ◇ : Con
-◇ = Embᵤ Unit (mkLift₁ (mkΣ (λ _ → ★) λ _ → ★))
+◇ = Embᵤ Unit (mkLift (mkΣ (λ _ → ★) λ _ → ★))
 
 ε : (Γ : Con) → Sub Γ ◇
 ε Γ .m-el γ = ★

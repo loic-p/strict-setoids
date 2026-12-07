@@ -14,7 +14,7 @@ module views where
 data U-view : (A : SetoidPt U) → Set₁ where
   vℕ : U-view ℕᵤ
   vℚ : (A : SetoidPt U) (Av : U-view A) (R : SetoidRelation (El A)) → U-view (ℚᵤ A R)
-  vEmb : (P : Set) (eP : Lift₁ (P ↔ P)) → U-view (Embᵤ P eP)
+  vEmb : (P : Set) (eP : Lift (P ↔ P)) → U-view (Embᵤ P eP)
   vΠ : (A : SetoidPt U) (Av : U-view A) (P : SetoidMorphism (El A) U) (vP : (a : SetoidPt (El A)) → U-view (setoidApp P a)) → U-view (Πᵤ A P)
   vΣ : (A : SetoidPt U) (Av : U-view A) (P : SetoidMorphism (El A) U) (vP : (a : SetoidPt (El A)) → U-view (setoidApp P a)) → U-view (Σᵤ A P)
 
@@ -80,7 +80,7 @@ obseq-symU-aux : (A : SetoidPt U) (vA : U-view A) (B : SetoidPt U) (vB : U-view 
 obseq-symU-aux _ vℕ _ vℕ e = ★₁
 obseq-symU-aux _ (vℚ A vA R) _ (vℚ B vB S) e =
   mkΣ (obseq-symU-aux A vA B vB (e .fst)) (λ b₀ a₀ e₀ b₁ a₁ e₁ → equiv-sym (e .snd a₀ b₀ (obseq-sym B A b₀ a₀ e₀) a₁ b₁ (obseq-sym B A b₁ a₁ e₁)))
-obseq-symU-aux _ (vEmb P eP) _ (vEmb Q eQ) e = mkLift₁ (equiv-sym (e .lift₁))
+obseq-symU-aux _ (vEmb P eP) _ (vEmb Q eQ) e = mkLift (equiv-sym (e .lift))
 obseq-symU-aux _ (vΠ A vA P vP) _ (vΠ B vB Q vQ) e =
   mkΣ (obseq-symU-aux A vA B vB (e .fst)) (λ b a eba → obseq-symU-aux (setoidApp P a) (vP a) (setoidApp Q b) (vQ b) (e. snd a b (obseq-sym B A b a eba)))
 obseq-symU-aux _ (vΣ A vA P vP) _ (vΣ B vB Q vQ) e =
@@ -99,7 +99,7 @@ data U-view₂ : (A B : SetoidPt U) → Set₁ where
         (eRS : (a₀ : SetoidPt (El A)) (b₀ : SetoidPt (El B)) (e₀ : obseq-El A B a₀ b₀)
                (a₁ : SetoidPt (El A)) (b₁ : SetoidPt (El B)) (e₁ : obseq-El A B a₁ b₁) → R .r-el a₀ a₁ ↔ S .r-el b₀ b₁)
        → U-view₂ (ℚᵤ A R) (ℚᵤ B S)
-  v₂Emb : (P : Set) (eP : Lift₁ (P ↔ P)) (Q : Set) (eQ : Lift₁ (Q ↔ Q)) (ePQ : Lift₁ (P ↔ Q)) → U-view₂ (Embᵤ P eP) (Embᵤ Q eQ)
+  v₂Emb : (P : Set) (eP : Lift (P ↔ P)) (Q : Set) (eQ : Lift (Q ↔ Q)) (ePQ : Lift (P ↔ Q)) → U-view₂ (Embᵤ P eP) (Embᵤ Q eQ)
   v₂Π : (A : SetoidPt U) (B : SetoidPt U) (vAB : U-view₂ B A)
         (P : SetoidMorphism (El A) U) (Q : SetoidMorphism (El B) U)
         (vPQ : (a : SetoidPt (El A)) (b : SetoidPt (El B)) (eab : obseq-El A B a b) → U-view₂ (setoidApp P a) (setoidApp Q b))

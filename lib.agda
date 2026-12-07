@@ -41,6 +41,15 @@ open Unit₁ public
 record ⊤₁ : Prop₁ where
   constructor tt₁
 
+record Unit₂ : Set₂ where
+  eta-equality
+  constructor ★₂
+
+open Unit₂ public
+
+record ⊤₂ : Prop₂ where
+  constructor tt₂
+
 record ⊤ℓ {ℓ : Level} : Prop ℓ where
   constructor ttℓ
 
@@ -52,20 +61,40 @@ data Empty₁ : Set₁ where
 
 data ⊥₁ : Prop₁ where
 
+data Empty₂ : Set₂ where
+
+data ⊥₂ : Prop₂ where
+
 data ℕ : Set where
   zero : ℕ
   suc : ℕ → ℕ
 
+data Bool : Set where
+  true : Bool
+  false : Bool
+
 data _≡_ {ℓ : Level} {A : Set ℓ} (a : A) : A → Prop ℓ where
   refl : a ≡ a
 
-record Lift₁ {ℓ : Level} (A : Set ℓ) : Set (lsuc ℓ) where
-  eta-equality
-  constructor mkLift₁
-  field
-    lift₁ : A
+data decp {ℓ : Level} (A : Prop ℓ) : Set ℓ where
+  yes : A → decp A
+  no : (A → ⊥) → decp A
 
-open Lift₁ public
+record Lift {ℓ : Level} (A : Set ℓ) : Set (lsuc ℓ) where
+  eta-equality
+  constructor mkLift
+  field
+    lift : A
+
+open Lift public
+
+record Liftp {ℓ : Level} (A : Prop ℓ) : Prop (lsuc ℓ) where
+  eta-equality
+  constructor mkLiftp
+  field
+    liftp : A
+
+open Liftp public
 
 postulate transp : {ℓ₁ ℓ₂ : Level} {A : Set ℓ₁} {a : A} (P : A → Set ℓ₂) {b : A} (e : a ≡ b) (t : P a) → P b
 postulate transpᵢ : {ℓ₁ ℓ₂ : Level} {A : Set ℓ₁} {a : A} (P : A → Prop ℓ₂) {b : A} (e : a ≡ b) (t : P a) → P b
